@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Calendar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calendar-app">
+    <header class="calendar-header">
+      <h1>Smart Calendar</h1>
+      <div class="controls">
+        <button id="todayBtn" class="btn">Today</button>
+        <button id="prevBtn" class="btn">◀</button>
+        <div id="monthLabel" class="month-label">November 2025</div>
+        <button id="nextBtn" class="btn">▶</button>
+        <button id="openFormBtn" class="btn primary">+ Add Event</button>
+      </div>
+    </header>
+
+    <section class="calendar">
+      <div class="calendar-grid">
+        <div class="weekday">Sun</div><div class="weekday">Mon</div><div class="weekday">Tue</div>
+        <div class="weekday">Wed</div><div class="weekday">Thu</div><div class="weekday">Fri</div><div class="weekday">Sat</div>
+      </div>
+      <div class="dates" id="datesGrid"></div>
+    </section>
+
+    <footer class="calendar-footer">
+      <div class="legend">
+        <div class="key"><span class="swatch personal"></span> Personal</div>
+        <div class="key"><span class="swatch work"></span> Work</div>
+        <div class="key"><span class="swatch others"></span> Others</div>
+      </div>
+      <p class="note">Click any event to edit or delete it.</p>
+    </footer>
+  </main>
+
+  <!-- Modal Form -->
+  <div id="eventModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <h2 id="formTitle">Add New Event</h2>
+      <form id="eventForm">
+        <input type="hidden" id="editId">
+        <label>Date:</label>
+        <input type="date" id="eventDate" required>
+        <label>Title:</label>
+        <input type="text" id="eventTitle" placeholder="Event title" required>
+        <label>Category:</label>
+        <select id="eventCategory" required>
+          <option value="personal">Personal</option>
+          <option value="work">Work</option>
+          <option value="others">Others</option>
+        </select>
+        <div class="form-buttons">
+          <button type="submit" class="btn primary" id="saveEventBtn">Save Event</button>
+          <button type="button" class="btn danger" id="deleteEventBtn" style="display:none;">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
